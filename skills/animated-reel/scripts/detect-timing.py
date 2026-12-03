@@ -27,6 +27,15 @@ def detect(audio, noise, min_silence):
     return list(zip(starts, ends))
 
 
+def audio_duration(path):
+    try:
+        from mutagen.mp3 import MP3
+
+        return round(MP3(path).info.length, 3)
+    except Exception:
+        return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("audio")
@@ -43,7 +52,8 @@ def main():
     boundaries = [0.0]
     for s, e in silences:
         boundaries.append(round((s + e) / 2, 3))
-    boundaries.append(round(silences[-1][1], 3))
+    total = audio_duration(args.audio)
+    boundaries.append(total if total else round(silences[-1][1], 3))
 
     print("\nSpeech chunks (seconds):")
     for i in range(len(boundaries) - 1):
