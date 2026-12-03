@@ -2,7 +2,7 @@
 
 First production run of the `animated-reel` skill.
 
-- **Output:** `C:\Users\Sohan Khedekar\my projects\project-rescue-reel\out\project-rescue-reel.mp4`
+- **Output:** `<your-projects>\project-rescue-reel\out\project-rescue-reel.mp4`
 - **Duration:** 74.15s · 1080x1920 · 30fps · H.264 · 21.3 MB
 - **Voice:** ElevenLabs "Raju", Hindi, 74.03s
 - **Theme:** white premium, soft blue/green gradients
